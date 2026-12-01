@@ -3,14 +3,14 @@
   <Name>CouchElephant</Name>
   <Repository>ghcr.io/beamflash/couchelephant:latest</Repository>
   <Registry>https://github.com/beamflash/couchelephant/pkgs/container/couchelephant</Registry>
-  <Network>bridge</Network>
+  <Network>host</Network>
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
 
   <Support>https://github.com/beamflash/couchelephant/issues</Support>
   <Project>https://github.com/beamflash/couchelephant</Project>
-  <ReadMe>https://raw.githubusercontent.com/datbird/couchelephant/main/README.md</ReadMe>
+  <ReadMe>https://raw.githubusercontent.com/beamflash/couchelephant/main/README.md</ReadMe>
 
   <Overview>
 CouchElephant is a free, open source DVR server. Plex is not required. It records live TV from an HDHomeRun, an emulator such as Threadfin or Dispatcharr, or an M3U playlist from your own IPTV provider, with an XMLTV guide. It keeps its own library of recordings and plays them in the browser, from the start, even while they still record.&#13;
