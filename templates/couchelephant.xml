@@ -13,13 +13,13 @@
   <ReadMe>https://raw.githubusercontent.com/datbird/couchelephant/main/README.md</ReadMe>
 
   <Overview>
-CouchElephant is an add-on for Plex. Plex's DVR records the wrong broadcast: ask it to record your team and it picks the repeat that airs two days later, on a channel you do not watch, and says nothing. Nor can you watch a recording from the start while it is still being made.&#13;
+CouchElephant is a free, open source DVR server. Plex is not required. It records live TV from an HDHomeRun, an emulator such as Threadfin or Dispatcharr, or an M3U playlist from your own IPTV provider, with an XMLTV guide. It keeps its own library of recordings and plays them in the browser, from the start, even while they still record.&#13;
 &#13;
-CouchElephant reads the same guide and picks the live airing itself. It needs a Plex Media Server, and Plex still lists everything. Plex can keep recording, with each airing pinned to an exact channel and time. Or turn on the CouchElephant DVR. It records from a network tuner, skips ads, and moves each finished recording into the Plex library folders you choose. It writes the recordings it makes there and nothing else.&#13;
+It picks the live broadcast, not the repeat. Follow any of 1,300 pro and college teams and it records every game. Build smart filters from AND, OR and NOT. Passes can wait for TV not yet in the guide, using TVmaze and TheSportsDB. Keep rules tidy old recordings. Alerts go to Discord, Telegram or Notifiarr.&#13;
 &#13;
-It adds what Plex lacks. Follow any of 1,300 pro and college teams and it records every game. Build smart filters from AND, OR and NOT. Passes can wait for TV not yet in the guide, using TVmaze and TheSportsDB. It alerts Discord, Telegram or Notifiarr when Plex's guide goes stale. Apple TV, iPhone and iPad apps for live TV, the guide and recordings are on TestFlight now.&#13;
+Already use Plex's DVR? Connecting Plex is optional. CouchElephant then fixes Plex's choice of airing, and can move finished recordings into your Plex library.&#13;
 &#13;
-Setup is one button, Sign in with Plex. A new install starts in preview mode: it shows which airing each rule would take, and writes nothing to your DVR. The apps find the server on your home network only with Network Type set to Host. On bridge, type the address in the app.
+Every feature works from the server's own web pages. Apple TV, iPhone and iPad apps are separate and optional. CouchElephant ships no channel lists or stream links. Set Network Type to Host so it can find tuners and the apps can find it.
   </Overview>
 
   <Category>MediaApp:Video Tools:Utilities</Category>
@@ -37,8 +37,8 @@ Setup is one button, Sign in with Plex. A new install starts in preview mode: it
   <Screenshot>https://raw.githubusercontent.com/datbird/couchelephant/main/docs/images/settings-notifications.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/datbird/couchelephant/main/docs/images/settings-recorder.png</Screenshot>
 
-  <ExtraSearchTerms>plex dvr recording sports guide epg</ExtraSearchTerms>
-  <Requires>A Plex Media Server with Plex DVR already set up, which means Plex Pass and a tuner. The CouchElephant DVR is optional and needs a network tuner (HDHomeRun), plus the Recordings and Plex library paths below. It writes recordings into those folders and touches nothing else. For app discovery, set Network Type to Host.</Requires>
+  <ExtraSearchTerms>dvr hdhomerun iptv m3u xmltv recording sports guide epg plex</ExtraSearchTerms>
+  <Requires>A tuner (an HDHomeRun, an emulator, or an M3U playlist) and an XMLTV guide. Plex is optional: a Plex Media Server with Plex DVR can be the tuner and guide instead. Set the Recordings path to turn the recorder on. Set Network Type to Host so it can find tuners and the apps can find it.</Requires>
   <License>MIT</License>
 
   <ExtraParams/>
@@ -53,15 +53,15 @@ Setup is one button, Sign in with Plex. A new install starts in preview mode: it
           Type="Port" Display="always" Required="true" Mask="false">8710</Config>
 
   <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/couchelephant" Mode="rw"
-          Description="The database, your channel artwork, and any snapshots you schedule. The guide is a cache and rebuilds itself from Plex, so this stays small."
+          Description="The database, your channel artwork, and any snapshots you schedule. The guide is a cache and rebuilds itself from its sources, so this stays small."
           Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/couchelephant</Config>
 
   <Config Name="Recordings" Target="/recordings" Default="/mnt/user/appdata/couchelephant/recordings" Mode="rw"
-          Description="Only for the CouchElephant DVR. Where it records from the tuner before a recording moves into Plex. Fast disk or cache pool is best."
+          Description="Where CouchElephant records. Setting this turns the recorder on. With no Plex, finished recordings stay here in library/. Fast disk or cache pool is best."
           Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/couchelephant/recordings</Config>
 
   <Config Name="Plex library" Target="/library" Default="" Mode="rw"
-          Description="Only for the CouchElephant DVR. The share that holds your Plex TV and Movies folders, such as /mnt/user/media. Finished recordings are copied into the folders you pick under Settings, Recording."
+          Description="Plex houses only. The share that holds your Plex TV and Movies folders, such as /mnt/user/media. Finished recordings are copied into the folders you pick under Settings, Recording."
           Type="Path" Display="always" Required="false" Mask="false"></Config>
 
   <Config Name="TZ" Target="TZ" Default="UTC" Mode=""
